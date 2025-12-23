@@ -14,48 +14,7 @@ import java.awt.geom.Line2D;
 import java.awt.geom.Point2D;
 import java.util.*;
 
-/**
- * Very basic polygon editor.
- * Use the main method to launch the editor. See below for how it works.
- *
- * THIS IS A QUICK DIRTY HACK.
- * IT IS NOT PROPERLY DOCUMENTED AND WILL NOT BE SUPPORTED. GOOD LUCK.
- *
- * Each time a point is added, deleted or moved, a comma-separated list of coordinates
- * is printed to the console; this text can be copied and pasted as a parameter list
- * for the city.cs.engine.PolygonShape(float... coords) constructor BUT you
- * will have problems if the polygon is not convex (remember though that a Body
- * can have multiple shapes, so you can get pretty much any shaped body by using
- * overlapping convex polygons).
- *
- * If the editor is initialised with a non-null file name parameter, the editor
- * will attempt to open the image file and display a scaled up version as
- * background (allowing you to trace a polygon approximation of the image outline).
- *
- * To add the next point to the polygon, left click where you want it.
- * To delete an existing point, right click on it.
- * To move a point, drag it. It is not currently possible to insert a new
- * point between two existing points; sorry.
- *
- * If the editor is started from the command line, the output from a previous edit
- * can be fed back in for re-editing (after the image file name, if any). The image
- * file name can also be optionally followed by a scale specifier.
- *
- * Example 1:
- *
- *  java PolygonEditor yellow-bird.gif -height 2.25
- *
- * lets you draw around the yellow-bird.gif image, generating polygon vertex coordinates on the
- * assumption that the image will be scaled to a height of 2.25 world units (metres) when used
- * in the game (this can be useful if your game involves zooming the display, otherwise
- * the zoomed image will look blocky).  If you don't specify the height, it defaults to 1.
- *
- * Example 2:
- *
- *  java PolygonEditor yellow-bird.gif -height 2.25 0.149f,0.975f, 0.775f,0.193f, 0.772f,-0.099f, 0.401f,-0.928f, -0.36f,-0.922f, -0.719f,-0.025f, -0.725f,0.163f, -0.14f,0.972f
- *
- * lets you edit the polygon drawn in a previous session around the image yellow-bird.gif).
- */
+
 public class PolygonEditor extends JPanel
 {   private static double WIDTH = 500;
     private static double HEIGHT = 500;
